@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (reset=0 enable=1 input_a=1 input_b=1),out=1,out=1,PASS,results/simulation_log.txt line "VAL V01"; results/waveform.png at 160-170 ns; also CSV row T08
+T02,Missing or empty input (input_a=Z with reset=0 enable=1 input_b=1),out=X (unknown propagates; not silently replaced by 0),out=X,PASS,results/simulation_log.txt line "VAL V02"; results/waveform.png at 170-180 ns; with reset=1 and input_a=X out=0 (line "VAL V02b")
+T03,Constraint violation (reset=1 and enable=1 with a=b=1; reset must override),out=0,out=0,PASS,results/simulation_log.txt line "VAL V03"; results/waveform.png at 190-200 ns; also CSV row T16
